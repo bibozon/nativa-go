@@ -1,0 +1,28 @@
+---
+/** Botón o enlace con aspecto de botón. Sin lógica de negocio. Acepta los atributos HTML normales (tabindex, aria-*, data-*…). */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href?: string;
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'md' | 'lg';
+  class?: string;
+}
+const { href, variant = 'primary', size = 'md', class: extra = '', ...rest } = Astro.props;
+
+const base = 'inline-flex items-center justify-center rounded-full font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand';
+const sizes = { md: 'px-5 py-2 text-sm', lg: 'px-7 py-3 text-base' };
+const variants = {
+  primary: 'bg-accent text-ink shadow-[0_8px_22px_-10px_rgb(252_95_6/0.8)] hover:bg-accent-strong hover:text-white hover:-translate-y-px',
+  secondary: 'border border-brand-deep/40 text-brand-deep bg-surface hover:border-brand hover:shadow-glow',
+  ghost: 'text-brand-deep hover:bg-brand/10',
+};
+const classes = [base, sizes[size], variants[variant], extra];
+---
+{
+  href ? (
+    <a href={href} class:list={classes} {...rest}><slot /></a>
+  ) : (
+    <button class:list={classes} {...(rest as HTMLAttributes<'button'>)}><slot /></button>
+  )
+}

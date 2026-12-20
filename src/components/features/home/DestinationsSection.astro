@@ -1,0 +1,19 @@
+---
+/** Sección "Destinos" de la portada: una DestinationCard por ciudad. */
+import Section from '../../ui/Section.astro';
+import DestinationCard from '../destination/DestinationCard.astro';
+import type { City } from '../../../domain/catalog/types';
+
+interface Props { cities: City[] }
+const { cities } = Astro.props;
+
+// La variedad de color se decide aquí, no dentro de la tarjeta.
+const tones = ['ocean', 'violet', 'sunset'] as const;
+---
+<Section id="destinos" eyebrow="// 01 destinos" title="Escolha seu destino">
+  <div class="mt-6 grid gap-4 sm:grid-cols-3">
+    {cities.map((city, i) => (
+      <DestinationCard city={city} tone={tones[i % tones.length]} index={String(i + 1).padStart(2, '0')} />
+    ))}
+  </div>
+</Section>

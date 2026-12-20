@@ -1,0 +1,469 @@
+{
+ "fetchedFrom": "CMS Preview (catálogo de prueba, 6 atividades por cidade)",
+ "fetchedAt": "2026-12-19",
+ "cities": [
+  {
+   "id": "30",
+   "name": "Armação dos Búzios",
+   "slug": "armação-dos-búzios",
+   "experienceCount": 180
+  },
+  {
+   "id": "28",
+   "name": "Arraial do Cabo",
+   "slug": "arraial-do-cabo",
+   "experienceCount": 180
+  },
+  {
+   "id": "25",
+   "name": "Cabo Frio",
+   "slug": "cabo-frio",
+   "experienceCount": 180
+  }
+ ],
+ "categories": [
+  {
+   "id": "24",
+   "name": "Aventura",
+   "slug": "aventura"
+  },
+  {
+   "id": "cmrzy4evf000cbvw6ipqx50qs",
+   "name": "Bienestar",
+   "slug": "bienestar"
+  },
+  {
+   "id": "23",
+   "name": "Buceo",
+   "slug": "buceo"
+  },
+  {
+   "id": "26",
+   "name": "Cultura",
+   "slug": "cultura"
+  },
+  {
+   "id": "cmrzy4ekn0009bvw6qqfchozl",
+   "name": "Gastronomía",
+   "slug": "gastronomia"
+  },
+  {
+   "id": "cmrzy4edo0007bvw62zbaz62z",
+   "name": "Naturaleza",
+   "slug": "naturaleza"
+  },
+  {
+   "id": "25",
+   "name": "Paseos en barco",
+   "slug": "paseos-barco"
+  },
+  {
+   "id": "27",
+   "name": "Playa",
+   "slug": "playa"
+  },
+  {
+   "id": "cmrzy4eh60008bvw67l3w83zc",
+   "name": "Senderismo",
+   "slug": "senderismo"
+  }
+ ],
+ "experiences": [
+  {
+   "id": "cmvd51j8x005cu4mwu1kcu984",
+   "title": "Passeio de barco pelas ilhas e enseadas de Armação dos Búzios",
+   "description": "Atividade de teste (dado fictício) em Armação dos Búzios, oferecida por [PRUEBA] Operador 1 de Armação dos Búzios. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 180,
+   "durationMinutes": 180,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Paseos en barco",
+    "slug": "paseos-barco"
+   },
+   "city": {
+    "id": "30",
+    "name": "Armação dos Búzios",
+    "slug": "armação-dos-búzios"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Armação dos Búzios"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51j8x005hu4mwit1bhj2o",
+   "title": "Stand-up paddle nas águas calmas de Armação dos Búzios",
+   "description": "Atividade de teste (dado fictício) em Armação dos Búzios, oferecida por [PRUEBA] Operador 1 de Armação dos Búzios. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 90,
+   "durationMinutes": 90,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Aventura",
+    "slug": "aventura"
+   },
+   "city": {
+    "id": "30",
+    "name": "Armação dos Búzios",
+    "slug": "armação-dos-búzios"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Armação dos Búzios"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51j8x005mu4mwjj8cz7ll",
+   "title": "Tour histórico pelo centro de Armação dos Búzios",
+   "description": "Atividade de teste (dado fictício) em Armação dos Búzios, oferecida por [PRUEBA] Operador 1 de Armação dos Búzios. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 60,
+   "durationMinutes": 90,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Cultura",
+    "slug": "cultura"
+   },
+   "city": {
+    "id": "30",
+    "name": "Armação dos Búzios",
+    "slug": "armação-dos-búzios"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Armação dos Búzios"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51j8x005ru4mwgfbo8i1y",
+   "title": "Trilha ecológica pelas falésias de Armação dos Búzios",
+   "description": "Atividade de teste (dado fictício) em Armação dos Búzios, oferecida por [PRUEBA] Operador 1 de Armação dos Búzios. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 90,
+   "durationMinutes": 150,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Naturaleza",
+    "slug": "naturaleza"
+   },
+   "city": {
+    "id": "30",
+    "name": "Armação dos Búzios",
+    "slug": "armação-dos-búzios"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Armação dos Búzios"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51j8x005wu4mwlzgqktcp",
+   "title": "Tour gastronômico pelos restaurantes de frutos do mar de Armação dos Búzios",
+   "description": "Atividade de teste (dado fictício) em Armação dos Búzios, oferecida por [PRUEBA] Operador 1 de Armação dos Búzios. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 150,
+   "durationMinutes": 180,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Gastronomía",
+    "slug": "gastronomia"
+   },
+   "city": {
+    "id": "30",
+    "name": "Armação dos Búzios",
+    "slug": "armação-dos-búzios"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Armação dos Búzios"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51j8x0061u4mwylbq7idn",
+   "title": "Dia de praia com transporte incluso em Armação dos Búzios",
+   "description": "Atividade de teste (dado fictício) em Armação dos Búzios, oferecida por [PRUEBA] Operador 1 de Armação dos Búzios. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 70,
+   "durationMinutes": 240,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Playa",
+    "slug": "playa"
+   },
+   "city": {
+    "id": "30",
+    "name": "Armação dos Búzios",
+    "slug": "armação-dos-búzios"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Armação dos Búzios"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51isq002qu4mwf4454ioc",
+   "title": "Passeio de barco pelas ilhas e enseadas de Arraial do Cabo",
+   "description": "Atividade de teste (dado fictício) em Arraial do Cabo, oferecida por [PRUEBA] Operador 1 de Arraial do Cabo. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 180,
+   "durationMinutes": 180,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Paseos en barco",
+    "slug": "paseos-barco"
+   },
+   "city": {
+    "id": "28",
+    "name": "Arraial do Cabo",
+    "slug": "arraial-do-cabo"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Arraial do Cabo"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51isq002vu4mwsjvster3",
+   "title": "Stand-up paddle nas águas calmas de Arraial do Cabo",
+   "description": "Atividade de teste (dado fictício) em Arraial do Cabo, oferecida por [PRUEBA] Operador 1 de Arraial do Cabo. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 90,
+   "durationMinutes": 90,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Aventura",
+    "slug": "aventura"
+   },
+   "city": {
+    "id": "28",
+    "name": "Arraial do Cabo",
+    "slug": "arraial-do-cabo"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Arraial do Cabo"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51isq0030u4mwp20seyi4",
+   "title": "Tour histórico pelo centro de Arraial do Cabo",
+   "description": "Atividade de teste (dado fictício) em Arraial do Cabo, oferecida por [PRUEBA] Operador 1 de Arraial do Cabo. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 60,
+   "durationMinutes": 90,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Cultura",
+    "slug": "cultura"
+   },
+   "city": {
+    "id": "28",
+    "name": "Arraial do Cabo",
+    "slug": "arraial-do-cabo"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Arraial do Cabo"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51isq0035u4mwhowxcnd4",
+   "title": "Trilha ecológica pelas falésias de Arraial do Cabo",
+   "description": "Atividade de teste (dado fictício) em Arraial do Cabo, oferecida por [PRUEBA] Operador 1 de Arraial do Cabo. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 90,
+   "durationMinutes": 150,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Naturaleza",
+    "slug": "naturaleza"
+   },
+   "city": {
+    "id": "28",
+    "name": "Arraial do Cabo",
+    "slug": "arraial-do-cabo"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Arraial do Cabo"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51isq003au4mwnflg3t2a",
+   "title": "Tour gastronômico pelos restaurantes de frutos do mar de Arraial do Cabo",
+   "description": "Atividade de teste (dado fictício) em Arraial do Cabo, oferecida por [PRUEBA] Operador 1 de Arraial do Cabo. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 150,
+   "durationMinutes": 180,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Gastronomía",
+    "slug": "gastronomia"
+   },
+   "city": {
+    "id": "28",
+    "name": "Arraial do Cabo",
+    "slug": "arraial-do-cabo"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Arraial do Cabo"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51isq003fu4mwlr86hkn6",
+   "title": "Dia de praia com transporte incluso em Arraial do Cabo",
+   "description": "Atividade de teste (dado fictício) em Arraial do Cabo, oferecida por [PRUEBA] Operador 1 de Arraial do Cabo. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 70,
+   "durationMinutes": 240,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Playa",
+    "slug": "playa"
+   },
+   "city": {
+    "id": "28",
+    "name": "Arraial do Cabo",
+    "slug": "arraial-do-cabo"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Arraial do Cabo"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51iau0004u4mwhrsqethe",
+   "title": "Passeio de barco pelas ilhas e enseadas de Cabo Frio",
+   "description": "Atividade de teste (dado fictício) em Cabo Frio, oferecida por [PRUEBA] Operador 1 de Cabo Frio. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 180,
+   "durationMinutes": 180,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Paseos en barco",
+    "slug": "paseos-barco"
+   },
+   "city": {
+    "id": "25",
+    "name": "Cabo Frio",
+    "slug": "cabo-frio"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Cabo Frio"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51iau0009u4mwu7szdfep",
+   "title": "Stand-up paddle nas águas calmas de Cabo Frio",
+   "description": "Atividade de teste (dado fictício) em Cabo Frio, oferecida por [PRUEBA] Operador 1 de Cabo Frio. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 90,
+   "durationMinutes": 90,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Aventura",
+    "slug": "aventura"
+   },
+   "city": {
+    "id": "25",
+    "name": "Cabo Frio",
+    "slug": "cabo-frio"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Cabo Frio"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51iau000eu4mw3b1yl34a",
+   "title": "Tour histórico pelo centro de Cabo Frio",
+   "description": "Atividade de teste (dado fictício) em Cabo Frio, oferecida por [PRUEBA] Operador 1 de Cabo Frio. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 60,
+   "durationMinutes": 90,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Cultura",
+    "slug": "cultura"
+   },
+   "city": {
+    "id": "25",
+    "name": "Cabo Frio",
+    "slug": "cabo-frio"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Cabo Frio"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51iau000ju4mwssr1e1q1",
+   "title": "Trilha ecológica pelas falésias de Cabo Frio",
+   "description": "Atividade de teste (dado fictício) em Cabo Frio, oferecida por [PRUEBA] Operador 1 de Cabo Frio. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 90,
+   "durationMinutes": 150,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Naturaleza",
+    "slug": "naturaleza"
+   },
+   "city": {
+    "id": "25",
+    "name": "Cabo Frio",
+    "slug": "cabo-frio"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Cabo Frio"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51iav000ou4mwmz2riahx",
+   "title": "Tour gastronômico pelos restaurantes de frutos do mar de Cabo Frio",
+   "description": "Atividade de teste (dado fictício) em Cabo Frio, oferecida por [PRUEBA] Operador 1 de Cabo Frio. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 150,
+   "durationMinutes": 180,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Gastronomía",
+    "slug": "gastronomia"
+   },
+   "city": {
+    "id": "25",
+    "name": "Cabo Frio",
+    "slug": "cabo-frio"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Cabo Frio"
+   },
+   "image": null
+  },
+  {
+   "id": "cmvd51iav000tu4mwnkq1hj1x",
+   "title": "Dia de praia com transporte incluso em Cabo Frio",
+   "description": "Atividade de teste (dado fictício) em Cabo Frio, oferecida por [PRUEBA] Operador 1 de Cabo Frio. Parte do catálogo de exemplo do piloto NativaGo — Região dos Lagos.",
+   "price": 70,
+   "durationMinutes": 240,
+   "capacity": 10,
+   "riskLevel": "LOW",
+   "category": {
+    "name": "Playa",
+    "slug": "playa"
+   },
+   "city": {
+    "id": "25",
+    "name": "Cabo Frio",
+    "slug": "cabo-frio"
+   },
+   "operator": {
+    "name": "[PRUEBA] Operador 1 de Cabo Frio"
+   },
+   "image": null
+  }
+ ]
+}

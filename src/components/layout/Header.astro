@@ -1,0 +1,90 @@
+---
+/**
+ * Encabezado del sitio. Navegación:
+ *  - Escritorio (≥ sm): enlaces en línea.
+ *  - Móvil: botón de menú que despliega un panel bajo el encabezado.
+ * Mejora progresiva: sin JavaScript el panel móvil queda siempre visible (una segunda fila con los enlaces),
+ * así nadie se queda sin navegación. Con JavaScript se pliega y el botón lo abre/cierra.
+ */
+import { Image } from 'astro:assets';
+import logo from '../../assets/brand/logo.png';
+import Button from '../ui/Button.astro';
+import { SITE } from '../../config/site';
+---
+<header class="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-md" data-site-header>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <a href="/" class="shrink-0" aria-label={`${SITE.name} — início`}>
+      <Image src={logo} alt={SITE.name} height={32} class="h-8 w-auto" />
+    </a>
+
+    <div class="flex items-center gap-3 sm:gap-7">
+      <nav aria-label="Principal" class="hidden items-center gap-7 sm:flex">
+        {SITE.nav.map((item) => (
+          <a href={item.href} class="label-mono text-muted transition hover:text-brand-deep">{item.label}</a>
+        ))}
+      </nav>
+      <Button href={SITE.marketplaceUrl}>Reservar</Button>
+      {/* Contenedor sin display propio: el atributo `hidden` (sin JS) y `sm:hidden` (escritorio) ganan siempre. */}
+      <div hidden data-menu-toggle-wrap class="sm:hidden">
+      <button
+        type="button"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menu"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition hover:border-brand hover:shadow-glow focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        <svg data-icon-open viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        <svg data-icon-close viewBox="0 0 24 24" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      </div>
+    </div>
+  </div>
+
+  {/* Sin display propio (flex/grid/block): así el atributo `hidden` siempre gana. */}
+  <nav id="mobile-menu" aria-label="Menu principal" data-menu-panel class="border-t border-line bg-surface sm:hidden">
+    <ul class="mx-auto max-w-6xl px-4 py-1">
+      {SITE.nav.map((item) => (
+        <li>
+          <a href={item.href} class="label-mono block py-3 text-base text-ink transition hover:text-brand-deep">{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  {/* Inline a propósito: corre al parsear, antes del primer pintado, y evita el parpadeo del panel abierto. */}
+  <script is:inline>
+    (function () {
+      var header = document.querySelector('[data-site-header]');
+      if (!header) return;
+      var toggle = header.querySelector('[data-menu-toggle]');
+      var panel = header.querySelector('[data-menu-panel]');
+      if (!toggle || !panel) return;
+
+      var iconOpen = toggle.querySelector('[data-icon-open]');
+      var iconClose = toggle.querySelector('[data-icon-close]');
+
+      function setOpen(open, returnFocus) {
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        if (!open && returnFocus) toggle.focus();
+      }
+
+      header.querySelector('[data-menu-toggle-wrap]').hidden = false; // con JS el botón existe…
+      setOpen(false, false); // …y el panel arranca plegado
+
+      toggle.addEventListener('click', function () {
+        setOpen(panel.hidden, false);
+      });
+      panel.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setOpen(false, false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !panel.hidden) setOpen(false, true);
+      });
+    })();
+  </script>
+</header>

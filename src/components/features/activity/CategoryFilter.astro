@@ -1,0 +1,47 @@
+---
+/**
+ * Filtro por categoría con mejora progresiva: sin JavaScript se ven todas las actividades;
+ * con JavaScript, los botones ocultan/muestran las tarjetas del contenedor `targetId`
+ * (las que tienen data-category). No conoce el origen de los datos.
+ */
+import Chip from '../../ui/Chip.astro';
+import type { CategoryCount } from '../../../domain/catalog/selectors';
+
+interface Props {
+  categories: CategoryCount[];
+  total: number;
+  targetId: string;
+}
+const { categories, total, targetId } = Astro.props;
+---
+<div data-filter data-target={targetId}>
+  <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+    <Chip pressed data-value="all">Todas ({total})</Chip>
+    {categories.map((c) => <Chip data-value={c.slug}>{c.emoji} {c.label} ({c.count})</Chip>)}
+  </div>
+  <p class="label-mono mt-4 text-muted" aria-live="polite" data-filter-status></p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((root) => {
+    const target = document.getElementById(root.dataset.target ?? '');
+    if (!target) return;
+    const chips = root.querySelectorAll<HTMLButtonElement>('button[data-value]');
+    const cards = target.querySelectorAll<HTMLElement>('[data-category]');
+    const status = root.querySelector<HTMLElement>('[data-filter-status]');
+
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const value = chip.dataset.value;
+        let visible = 0;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        cards.forEach((card) => {
+          const show = value === 'all' || card.dataset.category === value;
+          card.hidden = !show;
+          if (show) visible++;
+        });
+        if (status) status.textContent = `${visible} ${visible === 1 ? 'atividade' : 'atividades'}`;
+      }),
+    );
+  });
+</script>

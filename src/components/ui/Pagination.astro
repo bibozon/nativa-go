@@ -1,0 +1,31 @@
+---
+/**
+ * Paginación con enlaces reales (rastreables por buscadores).
+ * Convención de URLs de Astro: página 1 = basePath, página n = basePath + n + "/".
+ */
+import { paginationWindow } from './paginationWindow';
+
+interface Props {
+  current: number;
+  last: number;
+  basePath: string;
+}
+const { current, last, basePath } = Astro.props;
+const hrefFor = (n: number) => (n === 1 ? basePath : `${basePath}${n}/`);
+const items = paginationWindow(current, last);
+
+const link = 'label-mono inline-flex h-10 min-w-10 items-center justify-center rounded border px-3 transition';
+const idle = 'border-line bg-surface text-muted hover:border-brand hover:text-brand-deep';
+const active = 'border-brand bg-brand/10 text-brand-deep shadow-glow';
+---
+{last > 1 && (
+  <nav aria-label="Paginação" class="mt-10 flex flex-wrap items-center justify-center gap-2">
+    {current > 1 && <a href={hrefFor(current - 1)} rel="prev" class:list={[link, idle]}><span aria-hidden="true">←</span><span class="sr-only sm:not-sr-only sm:ml-2">Anterior</span></a>}
+    {items.map((item) =>
+      item === 'gap'
+        ? <span aria-hidden="true" class="label-mono px-1 text-muted">…</span>
+        : <a href={hrefFor(item)} aria-current={item === current ? 'page' : undefined} class:list={[link, item === current ? active : idle]}>{item}</a>,
+    )}
+    {current < last && <a href={hrefFor(current + 1)} rel="next" class:list={[link, idle]}><span class="sr-only sm:not-sr-only sm:mr-2">Próxima</span><span aria-hidden="true">→</span></a>}
+  </nav>
+)}

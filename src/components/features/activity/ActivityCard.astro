@@ -1,0 +1,39 @@
+---
+/**
+ * Tarjeta de una actividad. Recibe la actividad ya lista por props.
+ * Toda la tarjeta es clicable (enlace "estirado" en el título).
+ */
+import Badge from '../../ui/Badge.astro';
+import Card from '../../ui/Card.astro';
+import { formatBRL, formatDuration } from '../../../domain/catalog/format';
+import type { Activity } from '../../../domain/catalog/types';
+import { ROUTES } from '../../../config/routes';
+import ActivityImage from './ActivityImage.astro';
+
+interface Props { activity: Activity }
+const { activity: a } = Astro.props;
+const href = ROUTES.activity(a.slug);
+---
+<Card as="article" class="group relative flex h-full flex-col overflow-hidden" data-category={a.category.slug}>
+  <div class="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-brand-deep to-brand">
+    <ActivityImage activity={a} class="transition duration-500 group-hover:scale-105" />
+    <div class="absolute inset-0 bg-gradient-to-t from-night/40 via-transparent to-transparent"></div>
+    <Badge class="absolute left-3 top-3 bg-surface/90 backdrop-blur">{a.category.emoji} {a.category.label}</Badge>
+    {a.isSample && <Badge tone="accent" class="absolute right-3 top-3 bg-surface/90 backdrop-blur">Exemplo</Badge>}
+  </div>
+
+  <div class="flex flex-1 flex-col p-4">
+    <p class="label-mono text-brand-deep">📍 {a.city.name}</p>
+    <h3 class="mt-1 text-base font-semibold leading-snug text-ink">
+      <a href={href} class="after:absolute after:inset-0 after:content-[''] hover:text-brand-deep focus-visible:outline-2 focus-visible:outline-brand">{a.title}</a>
+    </h3>
+    <p class="mt-2 text-sm text-muted">⏱ {formatDuration(a.durationMinutes)} · 👥 até {a.capacity} pessoas</p>
+    <div class="mt-auto flex items-end justify-between pt-4">
+      <div>
+        <p class="label-mono text-muted">A partir de</p>
+        <p class="font-mono text-xl font-bold text-brand-deep">{formatBRL(a.priceBRL)}</p>
+      </div>
+      <Badge tone="success">Reserva grátis</Badge>
+    </div>
+  </div>
+</Card>

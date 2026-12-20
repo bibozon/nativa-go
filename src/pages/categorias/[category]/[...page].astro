@@ -1,0 +1,62 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHeader from '../../../components/layout/PageHeader.astro';
+import Pagination from '../../../components/ui/Pagination.astro';
+import ActivityGrid from '../../../components/features/activity/ActivityGrid.astro';
+import CategoryLinks from '../../../components/features/activity/CategoryLinks.astro';
+import { ROUTES } from '../../../config/routes';
+import { LISTING_PAGE_SIZE } from '../../../config/site';
+import {
+  countCategories,
+  filterByCategory,
+  sortForListing,
+  type CategoryCount,
+} from '../../../domain/catalog/selectors';
+import type { Activity } from '../../../domain/catalog/types';
+import { getCatalog } from '../../../infrastructure/catalog';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const catalog = await getCatalog();
+  const categories = countCategories(catalog.activities);
+  return categories.flatMap((category) =>
+    paginate(sortForListing(filterByCategory(catalog.activities, category.slug)), {
+      params: { category: category.slug },
+      pageSize: LISTING_PAGE_SIZE,
+      props: { category, categories, hasSampleData: catalog.hasSampleData },
+    }),
+  );
+}) satisfies GetStaticPaths;
+
+const { page, category, categories, hasSampleData } = Astro.props as {
+  page: Page<Activity>;
+  category: CategoryCount;
+  categories: CategoryCount[];
+  hasSampleData: boolean;
+};
+const count = `${page.total} ${page.total === 1 ? 'atividade' : 'atividades'}`;
+const title = page.currentPage > 1 ? `${category.label} — página ${page.currentPage}` : category.label;
+---
+<BaseLayout
+  title={`${title} na Região dos Lagos`}
+  description={`${category.label} na Região dos Lagos: ${count} com operadores locais. Reserve grátis e pague direto ao operador.`}
+  hasSampleData={hasSampleData}
+>
+  <PageHeader
+    eyebrow="// categoria"
+    title={`${category.emoji} ${category.label}`}
+    subtitle={count}
+    breadcrumbs={[
+      { label: 'Início', href: ROUTES.home },
+      { label: 'Categorias', href: ROUTES.categories },
+      { label: category.label },
+    ]}
+  />
+  <div class="mx-auto max-w-6xl px-4 pt-8">
+    <ActivityGrid activities={page.data} />
+    <Pagination current={page.currentPage} last={page.lastPage} basePath={ROUTES.category(category.slug)} />
+    <div class="mt-12 border-t border-line pt-8">
+      <CategoryLinks categories={categories} current={category.slug} label="Explorar por categoria" />
+    </div>
+  </div>
+</BaseLayout>

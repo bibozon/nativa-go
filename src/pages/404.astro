@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+---
+<BaseLayout title="Página não encontrada" description="Esta página não existe." indexable={false}>
+  <div class="mx-auto max-w-xl px-4 py-24 text-center">
+    <p class="label-mono text-brand-deep">error_404</p>
+    <h1 class="mt-2 text-3xl font-bold">Não encontramos esta página</h1>
+    <p class="mt-3 text-muted">Talvez a atividade tenha mudado de endereço.</p>
+    <Button href="/" class="mt-8">Voltar ao início</Button>
+  </div>
+</BaseLayout>

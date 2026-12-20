@@ -1,0 +1,13 @@
+---
+/** Cifra destacada con su etiqueta. Genérico: no sabe qué cuenta. */
+interface Props {
+  value: string;
+  label: string;
+  class?: string;
+}
+const { value, label, class: extra = '' } = Astro.props;
+---
+<div class:list={['rounded-xl border border-brand/25 bg-surface/70 px-4 py-3 backdrop-blur', extra]}>
+  <dd class="font-mono text-2xl font-bold text-brand-deep">{value}</dd>
+  <dt class="label-mono text-muted">{label}</dt>
+</div>

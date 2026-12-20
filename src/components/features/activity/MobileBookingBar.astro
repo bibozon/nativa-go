@@ -1,0 +1,45 @@
+---
+/**
+ * Barra de reserva fija al pie, solo en móvil/tablet (oculta desde `lg`, donde el panel lateral es sticky).
+ * Mejora progresiva: sin JavaScript queda oculta y el BookingPanel sigue disponible en la página.
+ * Con JavaScript aparece mientras el BookingPanel (`[data-booking-panel]`) está fuera de pantalla,
+ * para no duplicar el botón cuando ya se ve el panel.
+ */
+import Button from '../../ui/Button.astro';
+import { formatBRL } from '../../../domain/catalog/format';
+
+interface Props {
+  priceBRL: number;
+  bookingUrl: string;
+}
+const { priceBRL, bookingUrl } = Astro.props;
+---
+<div
+  data-booking-bar
+  aria-hidden="true"
+  class="pointer-events-none fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-line bg-surface/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 opacity-0 shadow-[0_-8px_24px_-12px_rgb(7_26_43/0.25)] backdrop-blur transition duration-300 lg:hidden"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4">
+    <div>
+      <p class="label-mono text-muted">A partir de</p>
+      <p class="font-mono text-xl font-bold leading-none text-brand-deep">{formatBRL(priceBRL)}</p>
+    </div>
+    <Button href={bookingUrl} size="lg" tabindex="-1">Reservar grátis</Button>
+  </div>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-booking-bar]');
+  const panel = document.querySelector<HTMLElement>('[data-booking-panel]');
+
+  if (bar && panel && 'IntersectionObserver' in window) {
+    const setVisible = (visible: boolean) => {
+      bar.classList.toggle('translate-y-full', !visible);
+      bar.classList.toggle('opacity-0', !visible);
+      bar.classList.toggle('pointer-events-none', !visible);
+      bar.setAttribute('aria-hidden', String(!visible));
+      bar.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', visible ? '0' : '-1'));
+    };
+    new IntersectionObserver(([entry]) => setVisible(!entry.isIntersecting)).observe(panel);
+  }
+</script>

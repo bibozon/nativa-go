@@ -1,0 +1,20 @@
+---
+/** Botón-etiqueta conmutable (filtros). Usa aria-pressed para el estado. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'button'> {
+  pressed?: boolean;
+}
+const { pressed = false, class: extra = '', ...rest } = Astro.props;
+---
+<button
+  type="button"
+  aria-pressed={pressed ? 'true' : 'false'}
+  class:list={[
+    'label-mono rounded border px-3 py-2 transition focus-visible:outline-2 focus-visible:outline-brand',
+    'border-line bg-surface text-muted hover:border-brand hover:text-brand-deep',
+    'aria-pressed:border-brand aria-pressed:bg-brand/10 aria-pressed:text-brand-deep aria-pressed:shadow-glow',
+    extra,
+  ]}
+  {...rest}
+><slot /></button>

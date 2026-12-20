@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/features/home/Hero.astro';
+import DestinationsSection from '../components/features/home/DestinationsSection.astro';
+import FeaturedActivities from '../components/features/home/FeaturedActivities.astro';
+import CategoriesSection from '../components/features/home/CategoriesSection.astro';
+import HowItWorks from '../components/features/home/HowItWorks.astro';
+import { countCategories, pickFeatured } from '../domain/catalog/selectors';
+import { HOW_IT_WORKS } from '../config/content';
+import { ROUTES } from '../config/routes';
+import { SITE } from '../config/site';
+import { getCatalog } from '../infrastructure/catalog';
+
+const catalog = await getCatalog();
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<BaseLayout
+  title="NativaGo"
+  description="Experiências locais na Região dos Lagos: passeios de barco, trilhas, gastronomia e cultura. Reserve grátis e pague direto ao operador no dia."
+  hasSampleData={catalog.hasSampleData}
+>
+  <Hero
+    eyebrow="região_dos_lagos // rio_de_janeiro"
+    title="Experiências locais,"
+    highlight="com quem conhece o lugar"
+    subtitle="Reserve grátis em poucos cliques e pague direto ao operador local no dia da atividade."
+    primaryCta={{ label: 'Ver experiências', href: ROUTES.listing }}
+    secondaryCta={{ label: 'Ir para as reservas', href: SITE.marketplaceUrl }}
+    stats={[
+      { value: pad(catalog.cities.length), label: 'destinos' },
+      { value: pad(catalog.activities.length), label: 'atividades' },
+      { value: 'R$ 0', label: 'para reservar' },
+    ]}
+  />
+  <DestinationsSection cities={catalog.cities} />
+  <FeaturedActivities activities={pickFeatured(catalog.activities, 6)} />
+  <CategoriesSection categories={countCategories(catalog.activities)} />
+  <HowItWorks {...HOW_IT_WORKS} />
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+/** Contenedor con borde, sombra y brillo al pasar el mouse. */
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'article' | 'li' | 'section';
+  hoverable?: boolean;
+  class?: string;
+}
+const { as: Tag = 'div', hoverable = true, class: extra = '', ...rest } = Astro.props;
+---
+<Tag
+  class:list={[
+    'rounded-card border border-line bg-surface shadow-card transition',
+    hoverable && 'hover:border-brand hover:shadow-glow',
+    extra,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>

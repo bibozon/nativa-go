@@ -1,0 +1,18 @@
+---
+/** Ruta de navegación. El último ítem (sin href) es la página actual. */
+interface Item { label: string; href?: string }
+interface Props { items: Item[] }
+const { items } = Astro.props;
+---
+<nav aria-label="Você está em" class="label-mono text-muted">
+  <ol class="flex flex-wrap items-center gap-x-2">
+    {items.map((item, i) => (
+      <li class="flex items-center gap-2">
+        {i > 0 && <span aria-hidden="true">›</span>}
+        {item.href
+          ? <a href={item.href} class="hover:text-brand-deep hover:underline">{item.label}</a>
+          : <span class="text-brand-deep" aria-current="page">{item.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>

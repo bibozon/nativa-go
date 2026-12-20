@@ -1,0 +1,31 @@
+---
+/**
+ * Enlaces a categorías (navegación real entre páginas, no filtro en la misma página:
+ * para eso está CategoryFilter). `current` marca la categoría actual.
+ */
+import { ROUTES } from '../../../config/routes';
+import type { CategoryCount } from '../../../domain/catalog/selectors';
+
+interface Props {
+  categories: CategoryCount[];
+  current?: string;
+  label?: string;
+}
+const { categories, current, label = 'Outras categorias' } = Astro.props;
+const idle = 'border-line bg-surface text-muted hover:border-brand hover:text-brand-deep';
+const active = 'border-brand bg-brand/10 text-brand-deep shadow-glow';
+---
+<nav aria-label={label}>
+  <p class="label-mono mb-3 text-muted">{label}</p>
+  <ul class="flex flex-wrap gap-2">
+    {categories.map((c) => (
+      <li>
+        <a
+          href={ROUTES.category(c.slug)}
+          aria-current={c.slug === current ? 'page' : undefined}
+          class:list={['label-mono inline-block rounded border px-3 py-2 transition focus-visible:outline-2 focus-visible:outline-brand', c.slug === current ? active : idle]}
+        >{c.emoji} {c.label} ({c.count})</a>
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -1,0 +1,44 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/layout/PageHeader.astro';
+import ActivityGrid from '../../components/features/activity/ActivityGrid.astro';
+import CategoryFilter from '../../components/features/activity/CategoryFilter.astro';
+import { countCategories, sortForListing } from '../../domain/catalog/selectors';
+import { getCatalog } from '../../infrastructure/catalog';
+
+export const getStaticPaths = (async () => {
+  const catalog = await getCatalog();
+  return catalog.cities.map((city) => ({
+    params: { city: city.slug },
+    props: {
+      city,
+      activities: sortForListing(catalog.activities.filter((a) => a.city.id === city.id)),
+      hasSampleData: catalog.hasSampleData,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { city, activities, hasSampleData } = Astro.props;
+const categories = countCategories(activities);
+---
+<BaseLayout
+  title={`O que fazer em ${city.name}`}
+  description={`Passeios, trilhas, gastronomia e cultura em ${city.name}. Reserve grátis e pague direto ao operador local.`}
+  hasSampleData={hasSampleData}
+>
+  <PageHeader
+    eyebrow="// destino"
+    title={`O que fazer em ${city.name}`}
+    subtitle={`${activities.length} ${activities.length === 1 ? 'atividade' : 'atividades'}`}
+    breadcrumbs={[{ label: 'Início', href: '/' }, { label: 'Destinos', href: '/#destinos' }, { label: city.name }]}
+  />
+  <div class="mx-auto max-w-6xl px-4 pt-8">
+    {categories.length > 1 && (
+      <div class="mb-8">
+        <CategoryFilter categories={categories} total={activities.length} targetId="activity-list" />
+      </div>
+    )}
+    <ActivityGrid id="activity-list" activities={activities} />
+  </div>
+</BaseLayout>

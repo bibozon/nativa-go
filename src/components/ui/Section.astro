@@ -1,0 +1,15 @@
+---
+/** Sección de página con ancho máximo, etiqueta (eyebrow) y título opcionales. */
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title?: string;
+  class?: string;
+}
+const { id, eyebrow, title, class: extra = '' } = Astro.props;
+---
+<section id={id} class:list={['mx-auto max-w-6xl scroll-mt-20 px-4 pt-14', extra]}>
+  {eyebrow && <p class="label-mono text-brand-deep">{eyebrow}</p>}
+  {title && <h2 class="mt-1 text-2xl font-bold text-ink">{title}</h2>}
+  <slot />
+</section>

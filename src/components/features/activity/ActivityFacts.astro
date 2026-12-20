@@ -1,0 +1,22 @@
+---
+/** Datos clave de una actividad en formato de ficha (duración, grupo, categoría, lugar). */
+import { formatDuration } from '../../../domain/catalog/format';
+import type { Activity } from '../../../domain/catalog/types';
+
+interface Props { activity: Activity }
+const { activity: a } = Astro.props;
+const facts = [
+  { label: 'Duração', value: formatDuration(a.durationMinutes) },
+  { label: 'Grupo', value: `até ${a.capacity} pessoas` },
+  { label: 'Categoria', value: `${a.category.emoji} ${a.category.label}` },
+  { label: 'Local', value: `📍 ${a.city.name}` },
+];
+---
+<dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+  {facts.map((f) => (
+    <div class="rounded-xl border border-line bg-surface p-3">
+      <dt class="label-mono text-muted">{f.label}</dt>
+      <dd class="mt-1 text-sm font-semibold text-ink">{f.value}</dd>
+    </div>
+  ))}
+</dl>

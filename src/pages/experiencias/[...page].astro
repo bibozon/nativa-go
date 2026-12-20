@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/layout/PageHeader.astro';
+import Pagination from '../../components/ui/Pagination.astro';
+import ActivityGrid from '../../components/features/activity/ActivityGrid.astro';
+import { ROUTES } from '../../config/routes';
+import { LISTING_PAGE_SIZE } from '../../config/site';
+import { sortForListing } from '../../domain/catalog/selectors';
+import type { Activity } from '../../domain/catalog/types';
+import { getCatalog } from '../../infrastructure/catalog';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const catalog = await getCatalog();
+  return paginate(sortForListing(catalog.activities), {
+    pageSize: LISTING_PAGE_SIZE,
+    props: { hasSampleData: catalog.hasSampleData },
+  });
+}) satisfies GetStaticPaths;
+
+const { page, hasSampleData } = Astro.props as { page: Page<Activity>; hasSampleData: boolean };
+const title = page.currentPage > 1 ? `Experiências — página ${page.currentPage}` : 'Experiências';
+---
+<BaseLayout
+  title={title}
+  description="Passeios de barco, trilhas, gastronomia e cultura na Região dos Lagos. Reserve grátis e pague direto ao operador."
+  hasSampleData={hasSampleData}
+>
+  <PageHeader
+    eyebrow="// catálogo"
+    title="Experiências"
+    subtitle={`${page.total} atividades disponíveis`}
+    breadcrumbs={[{ label: 'Início', href: '/' }, { label: 'Experiências' }]}
+  />
+  <div class="mx-auto max-w-6xl px-4 pt-8">
+    <ActivityGrid activities={page.data} />
+    <Pagination current={page.currentPage} last={page.lastPage} basePath={ROUTES.listing} />
+  </div>
+</BaseLayout>

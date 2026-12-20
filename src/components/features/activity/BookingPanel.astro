@@ -1,0 +1,28 @@
+---
+/** Panel de reserva: precio, botón hacia el Marketplace y garantías. No procesa reservas. */
+import Button from '../../ui/Button.astro';
+import Card from '../../ui/Card.astro';
+import { formatBRL } from '../../../domain/catalog/format';
+
+interface Props {
+  priceBRL: number;
+  bookingUrl: string;
+  perks?: string[];
+}
+const {
+  priceBRL,
+  bookingUrl,
+  perks = ['Reserva sem custo', 'Você paga direto ao operador, no dia', 'QR code para confirmar sua presença'],
+} = Astro.props;
+---
+<Card hoverable={false} class="p-6" data-booking-panel>
+  <p class="label-mono text-muted">A partir de</p>
+  <p class="font-mono text-4xl font-extrabold text-brand-deep">{formatBRL(priceBRL)}</p>
+  <p class="label-mono text-muted">por pessoa</p>
+  <Button href={bookingUrl} size="lg" class="mt-5 w-full">Reservar grátis</Button>
+  <ul class="mt-5 space-y-2 text-sm text-muted">
+    {perks.map((perk) => (
+      <li class="flex gap-2"><span class="text-success" aria-hidden="true">✓</span>{perk}</li>
+    ))}
+  </ul>
+</Card>

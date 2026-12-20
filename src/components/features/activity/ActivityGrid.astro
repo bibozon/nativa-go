@@ -1,0 +1,14 @@
+---
+/** Cuadrícula responsive de ActivityCard. Marcada como destino de filtros opcionales. */
+import ActivityCard from './ActivityCard.astro';
+import type { Activity } from '../../../domain/catalog/types';
+
+interface Props {
+  activities: Activity[];
+  id?: string;
+}
+const { activities, id } = Astro.props;
+---
+<div id={id} class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+  {activities.map((a) => <ActivityCard activity={a} />)}
+</div>

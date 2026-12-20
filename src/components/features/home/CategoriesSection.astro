@@ -1,0 +1,29 @@
+---
+/** Sección "Categorias": qué tipos de experiencia existen y cuántas hay de cada una. Cada tarjeta lleva a su página. */
+import Section from '../../ui/Section.astro';
+import Card from '../../ui/Card.astro';
+import { ROUTES } from '../../../config/routes';
+import type { CategoryCount } from '../../../domain/catalog/selectors';
+
+interface Props { categories: CategoryCount[] }
+const { categories } = Astro.props;
+---
+<Section id="categorias" eyebrow="// 03 categorias" title="Para todo tipo de viajante">
+  <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+    {categories.map((c) => (
+      <li>
+        <a
+          href={ROUTES.category(c.slug)}
+          class="block h-full rounded-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          aria-label={`${c.label}: ${c.count} ${c.count === 1 ? 'atividade' : 'atividades'}`}
+        >
+          <Card class="flex h-full flex-col items-center px-3 py-5 text-center">
+            <span class="text-3xl" aria-hidden="true">{c.emoji}</span>
+            <span class="mt-2 text-sm font-semibold text-ink">{c.label}</span>
+            <span class="label-mono mt-1 text-muted">{c.count} {c.count === 1 ? 'atividade' : 'atividades'}</span>
+          </Card>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>

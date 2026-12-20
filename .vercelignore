@@ -1,0 +1,17 @@
+# Lo que NO se sube a Vercel (solo se necesita el código fuente del sitio)
+node_modules
+dist
+.astro
+.preview
+legacy
+tests
+docs
+playwright-report
+test-results
+playwright.config.ts
+playwright.cms.config.ts
+vitest.config.ts
+*.tar.gz
+.env
+.env.*
+!.env.example

@@ -1,0 +1,26 @@
+---
+/** Sección "Como funciona": pasos numerados. Textos por props (ver config/content.ts). */
+import Section from '../../ui/Section.astro';
+import Card from '../../ui/Card.astro';
+
+interface Step { title: string; description: string }
+interface Props {
+  eyebrow: string;
+  title: string;
+  steps: readonly Step[];
+}
+const { eyebrow, title, steps } = Astro.props;
+---
+<Section id="como-funciona" eyebrow={eyebrow} title={title}>
+  <ol class="mt-6 grid gap-4 sm:grid-cols-3">
+    {steps.map((step, i) => (
+      <li class:list={['relative', i < steps.length - 1 && "sm:after:absolute sm:after:-right-4 sm:after:top-1/2 sm:after:z-10 sm:after:-translate-y-1/2 sm:after:text-brand sm:after:content-['→']"]}>
+        <Card hoverable={false} class="h-full p-6">
+          <span class="font-mono text-4xl font-bold text-brand">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-3 text-lg font-semibold text-ink">{step.title}</h3>
+          <p class="mt-2 text-sm text-muted">{step.description}</p>
+        </Card>
+      </li>
+    ))}
+  </ol>
+</Section>

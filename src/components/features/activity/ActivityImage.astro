@@ -1,0 +1,27 @@
+---
+/**
+ * Imagen de una actividad, con respaldo en cascada:
+ * foto del CMS → foto genérica de la categoría → emoji sobre degradado.
+ * Llena su contenedor (el padre define proporción y recorte). Compartido por tarjeta y ficha.
+ */
+import { Image } from 'astro:assets';
+import type { Activity } from '../../../domain/catalog/types';
+import { categoryPhoto } from './categoryPhoto';
+
+interface Props {
+  activity: Activity;
+  width?: number;
+  height?: number;
+  loading?: 'lazy' | 'eager';
+  class?: string;
+}
+const { activity: a, width = 640, height = 360, loading = 'lazy', class: extra = '' } = Astro.props;
+const photo = categoryPhoto(a.category.photo);
+---
+{a.image ? (
+  <img src={a.image} alt="" width={width} height={height} loading={loading} class:list={['h-full w-full object-cover', extra]} />
+) : photo ? (
+  <Image src={photo} alt="" width={width} height={height} loading={loading} class:list={['h-full w-full object-cover', extra]} />
+) : (
+  <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-deep to-brand text-6xl drop-shadow-[0_4px_14px_rgba(0,0,0,0.3)]" aria-hidden="true">{a.category.emoji}</div>
+)}

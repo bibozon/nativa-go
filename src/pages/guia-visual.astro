@@ -1,0 +1,122 @@
+---
+/** Catálogo vivo de componentes base. Siempre noindex. Aquí se revisa cada módulo visual. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import Badge from '../components/ui/Badge.astro';
+import Card from '../components/ui/Card.astro';
+import Stat from '../components/ui/Stat.astro';
+import ActivityCard from '../components/features/activity/ActivityCard.astro';
+import { getCatalog } from '../infrastructure/catalog';
+import { pickFeatured } from '../domain/catalog/selectors';
+import Chip from '../components/ui/Chip.astro';
+import { categoryPhoto } from '../components/features/activity/categoryPhoto';
+import CategoryLinks from '../components/features/activity/CategoryLinks.astro';
+import Pagination from '../components/ui/Pagination.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import BookingPanel from '../components/features/activity/BookingPanel.astro';
+import ActivityFacts from '../components/features/activity/ActivityFacts.astro';
+import DestinationCard from '../components/features/destination/DestinationCard.astro';
+
+const catalog = await getCatalog();
+const sampleActivities = pickFeatured(catalog.activities, 3);
+const sampleCity = { id: 'x', name: 'Cabo Frio', slug: 'cabo-frio', activityCount: 6 };
+
+const colors = [
+  ['canvas', 'bg-canvas'], ['surface', 'bg-surface'], ['ink', 'bg-ink'], ['muted', 'bg-muted'],
+  ['line', 'bg-line'], ['brand', 'bg-brand'], ['brand-strong', 'bg-brand-strong'], ['brand-deep', 'bg-brand-deep'],
+  ['accent', 'bg-accent'], ['accent-strong', 'bg-accent-strong'], ['success', 'bg-success'], ['night', 'bg-night'],
+];
+---
+<BaseLayout title="Guia visual" description="Componentes base do site NativaGo." indexable={false} hasSampleData={true}>
+  <Section eyebrow="// guia visual" title="Cores">
+    <div class="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-6">
+      {colors.map(([name, cls]) => (
+        <div>
+          <div class={`h-16 rounded-lg border border-line ${cls}`}></div>
+          <p class="label-mono mt-2 text-muted">{name}</p>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section eyebrow="// ui/Button" title="Botões">
+    <div class="mt-6 flex flex-wrap items-center gap-3">
+      <Button>Reservar</Button>
+      <Button variant="secondary">Ver experiências</Button>
+      <Button variant="ghost">Saiba mais</Button>
+      <Button size="lg">Botão grande</Button>
+    </div>
+  </Section>
+
+  <Section eyebrow="// ui/Badge" title="Etiquetas">
+    <div class="mt-6 flex flex-wrap gap-2">
+      <Badge>🧗 Aventura</Badge>
+      <Badge tone="accent">Exemplo</Badge>
+      <Badge tone="success">Reserva grátis</Badge>
+      <Badge tone="neutral">6 atividades</Badge>
+    </div>
+  </Section>
+
+  <Section eyebrow="// ui/Card" title="Cartões">
+    <div class="mt-6 grid gap-4 sm:grid-cols-3">
+      <Card class="p-5"><p class="font-semibold">Com brilho ao passar o mouse</p><p class="mt-1 text-sm text-muted">Passe o mouse aqui.</p></Card>
+      <Card class="p-5" hoverable={false}><p class="font-semibold">Sem interação</p><p class="mt-1 text-sm text-muted">Painel estático.</p></Card>
+      <Card class="p-5"><p class="label-mono text-brand-deep">// tipografia</p><p class="mt-1 font-mono text-xl font-bold text-brand-deep">R$ 180,00</p></Card>
+    </div>
+  </Section>
+
+  <Section eyebrow="// ui/Stat" title="Cifras">
+    <dl class="mt-6 grid max-w-xl grid-cols-3 gap-3">
+      <Stat value="03" label="destinos" />
+      <Stat value="18" label="atividades" />
+      <Stat value="R$ 0" label="para reservar" />
+    </dl>
+  </Section>
+
+  <Section eyebrow="// features/DestinationCard" title="Cartão de destino">
+    <div class="mt-6 grid gap-4 sm:grid-cols-3">
+      <DestinationCard city={sampleCity} tone="ocean" index="01" />
+      <DestinationCard city={sampleCity} tone="violet" index="02" />
+      <DestinationCard city={{ ...sampleCity, name: 'Com foto do CMS', imageUrl: categoryPhoto('playa')?.src }} tone="sunset" index="03" />
+    </div>
+  </Section>
+
+  <Section eyebrow="// features/ActivityCard" title="Cartão de atividade">
+    <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {sampleActivities.map((a) => <ActivityCard activity={a} />)}
+    </div>
+  </Section>
+
+  <Section eyebrow="// ui/Chip · Breadcrumbs · Pagination" title="Navegação e filtros">
+    <div class="mt-6 flex flex-wrap gap-2">
+      <Chip pressed>Todas (18)</Chip><Chip>🧗 Aventura (3)</Chip><Chip>🎭 Cultura (3)</Chip>
+    </div>
+    <div class="mt-6"><Breadcrumbs items={[{ label: 'Início', href: '/' }, { label: 'Destinos', href: '/#destinos' }, { label: 'Cabo Frio' }]} /></div>
+    <Pagination current={2} last={5} basePath="/guia-visual-exemplo/" />
+  </Section>
+
+  <Section eyebrow="// features/CategoryLinks" title="Navegação entre categorias">
+    <div class="mt-6">
+      <CategoryLinks
+        current="praia"
+        categories={[
+          { slug: 'aventura', label: 'Aventura', emoji: '🧗', count: 3 },
+          { slug: 'cultura', label: 'Cultura', emoji: '🎭', count: 3 },
+          { slug: 'praia', label: 'Praia', emoji: '🏖️', count: 3 },
+        ]}
+      />
+    </div>
+  </Section>
+
+  <Section eyebrow="// features/BookingPanel · ActivityFacts" title="Ficha de atividade">
+    <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_22rem]">
+      <ActivityFacts activity={sampleActivities[0]} />
+      <BookingPanel priceBRL={sampleActivities[0].priceBRL} bookingUrl="#" />
+    </div>
+  </Section>
+
+  <Section eyebrow="// features/MobileBookingBar" title="Barra de reserva móvil">
+    <p class="mt-3 text-sm text-muted">Solo aparece en móvil/tablet dentro de la ficha de atividade, mientras el panel de reserva no está a la vista. Ver cualquier ficha en un teléfono.</p>
+  </Section>
+</BaseLayout>

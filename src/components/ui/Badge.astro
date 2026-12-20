@@ -1,0 +1,15 @@
+---
+/** Etiqueta pequeña en estilo terminal. El tono comunica el significado. */
+interface Props {
+  tone?: 'brand' | 'accent' | 'success' | 'neutral';
+  class?: string;
+}
+const { tone = 'brand', class: extra = '' } = Astro.props;
+const tones = {
+  brand: 'border-brand/40 bg-surface text-brand-deep',
+  accent: 'border-accent/70 bg-surface text-accent-strong',
+  success: 'border-success/40 bg-success/10 text-success',
+  neutral: 'border-line bg-canvas text-muted',
+};
+---
+<span class:list={['label-mono inline-flex items-center gap-1 rounded border px-2 py-1', tones[tone], extra]}><slot /></span>

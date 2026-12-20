@@ -1,0 +1,80 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Section from '../../components/ui/Section.astro';
+import ActivityImage from '../../components/features/activity/ActivityImage.astro';
+import ActivityFacts from '../../components/features/activity/ActivityFacts.astro';
+import ActivityGrid from '../../components/features/activity/ActivityGrid.astro';
+import BookingPanel from '../../components/features/activity/BookingPanel.astro';
+import MobileBookingBar from '../../components/features/activity/MobileBookingBar.astro';
+import { ROUTES } from '../../config/routes';
+import { activityBookingUrl } from '../../config/site';
+import { formatDuration } from '../../domain/catalog/format';
+import { pickRelated } from '../../domain/catalog/selectors';
+import { getCatalog } from '../../infrastructure/catalog';
+
+export const getStaticPaths = (async () => {
+  const catalog = await getCatalog();
+  return catalog.activities.map((activity) => ({
+    params: { slug: activity.slug },
+    props: {
+      activity,
+      related: pickRelated(activity, catalog.activities, 3),
+      hasSampleData: catalog.hasSampleData,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { activity: a, related, hasSampleData } = Astro.props;
+const bookingUrl = activityBookingUrl(a.id);
+const paragraphs = a.description.split(/\n{2,}/).filter(Boolean);
+---
+<BaseLayout
+  title={a.title}
+  description={`${a.title}: ${formatDuration(a.durationMinutes)} em ${a.city.name}. Reserve grátis e pague direto ao operador local.`}
+  hasSampleData={hasSampleData}
+  reserveBottomSpace
+>
+  <div class="mx-auto max-w-6xl px-4 pt-8">
+    <Breadcrumbs
+      items={[
+        { label: 'Início', href: '/' },
+        { label: a.city.name, href: ROUTES.city(a.city.slug) },
+        { label: a.title },
+      ]}
+    />
+
+    <div class="mt-5 grid gap-8 lg:grid-cols-[1fr_22rem]">
+      <article>
+        <div class="relative aspect-[16/9] overflow-hidden rounded-card border border-line shadow-card">
+          <ActivityImage activity={a} width={1000} height={560} loading="eager" />
+          {a.isSample && <Badge tone="accent" class="absolute right-4 top-4 bg-surface/90 backdrop-blur">Exemplo</Badge>}
+        </div>
+
+        <h1 class="mt-6 text-3xl font-bold leading-tight text-ink">{a.title}</h1>
+        <div class="mt-5"><ActivityFacts activity={a} /></div>
+
+        <h2 class="mt-8 text-xl font-bold text-ink">Sobre a atividade</h2>
+        {paragraphs.map((p) => <p class="mt-3 leading-relaxed text-muted">{p}</p>)}
+
+        {a.operatorName && (
+          <p class="mt-6 text-sm text-muted">Operador local: <strong class="text-ink">{a.operatorName}</strong></p>
+        )}
+      </article>
+
+      <aside class="h-fit lg:sticky lg:top-24">
+        <BookingPanel priceBRL={a.priceBRL} bookingUrl={bookingUrl} />
+      </aside>
+    </div>
+  </div>
+
+  {related.length > 0 && (
+    <Section eyebrow="// continue explorando" title={`Mais em ${a.city.name} e região`}>
+      <div class="mt-6"><ActivityGrid activities={related} /></div>
+    </Section>
+  )}
+
+  <MobileBookingBar priceBRL={a.priceBRL} bookingUrl={bookingUrl} />
+</BaseLayout>

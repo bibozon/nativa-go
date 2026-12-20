@@ -1,0 +1,72 @@
+---
+/**
+ * Tarjeta de un destino (ciudad). Recibe la ciudad ya lista; no sabe de dónde viene.
+ * Si la ciudad trae foto (`city.imageUrl`, gestionada en el CMS) se muestra con una sombra para que el texto
+ * se lea; si no, usa un degradado. El color del degradado lo decide el padre con `tone`.
+ */
+import { ROUTES } from '../../../config/routes';
+import type { City } from '../../../domain/catalog/types';
+
+interface Props {
+  city: City;
+  tone?: 'ocean' | 'violet' | 'sunset';
+  /** Número mostrado en la esquina (ej. "01"). */
+  index?: string;
+}
+const { city, tone = 'ocean', index } = Astro.props;
+const count = city.activityCount;
+const photo = city.imageUrl ?? null;
+---
+<a href={ROUTES.city(city.slug)} class="destination" data-tone={tone} data-has-photo={photo ? '' : undefined} aria-label={`${city.name}: ${count} atividades`}>
+  {photo && <img src={photo} alt="" loading="lazy" class="destination__photo" />}
+  {photo && <span class="destination__shade" aria-hidden="true"></span>}
+  <svg class="destination__deco" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+    <circle cx="150" cy="50" r="90" stroke="currentColor" stroke-width="1" />
+    <circle cx="150" cy="50" r="60" stroke="currentColor" stroke-width="1" stroke-dasharray="3 6" />
+    <circle cx="150" cy="50" r="30" stroke="currentColor" stroke-width="1" />
+  </svg>
+  {index && <span class="label-mono destination__index">{index}</span>}
+  <span class="destination__body">
+    <span class="destination__name">{city.name}</span>
+    <span class="label-mono destination__meta">
+      {count} {count === 1 ? 'atividade' : 'atividades'}
+      <span class="destination__arrow" aria-hidden="true">→</span>
+    </span>
+  </span>
+</a>
+
+<style>
+  .destination {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    height: 11rem; padding: 1.25rem;
+    border-radius: var(--radius-card);
+    color: #fff;
+    box-shadow: var(--shadow-card);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .destination:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -16px rgb(7 26 43 / 0.45), var(--shadow-glow); }
+  .destination:focus-visible { outline: 3px solid var(--color-brand); outline-offset: 3px; }
+
+  .destination[data-tone="ocean"]  { background: linear-gradient(135deg, var(--color-brand-deep), var(--color-brand)); }
+  .destination[data-tone="violet"] { background: linear-gradient(135deg, #5a3df0, var(--color-brand)); }
+  .destination[data-tone="sunset"] { background: linear-gradient(135deg, #d94a05, #f59e0b); }
+
+  .destination__photo { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .destination:hover .destination__photo { transform: scale(1.06); }
+  .destination__shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(to top, rgb(7 26 43 / .78), rgb(7 26 43 / .12) 65%); }
+  .destination[data-has-photo] .destination__deco { display: none; }
+
+  .destination__deco {
+    position: absolute; z-index: -1; right: -30px; top: -30px; width: 14rem;
+    color: #fff; opacity: .28; transition: transform .6s, opacity .3s;
+  }
+  .destination:hover .destination__deco { transform: rotate(25deg) scale(1.08); opacity: .4; }
+
+  .destination__index { position: absolute; top: 1rem; right: 1.1rem; opacity: .85; }
+  .destination__body { display: flex; flex-direction: column; gap: .25rem; text-shadow: 0 1px 8px rgb(0 0 0 / .25); }
+  .destination__name { font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
+  .destination__meta { display: inline-flex; align-items: center; gap: .4rem; opacity: .95; }
+  .destination__arrow { transition: transform .25s; }
+  .destination:hover .destination__arrow { transform: translateX(4px); }
+</style>

@@ -1,0 +1,18 @@
+---
+/** Sección "Experiências em destaque" de la portada. */
+import Section from '../../ui/Section.astro';
+import ActivityCard from '../activity/ActivityCard.astro';
+import { ROUTES } from '../../../config/routes';
+import type { Activity } from '../../../domain/catalog/types';
+
+interface Props { activities: Activity[]; allHref?: string }
+const { activities, allHref = ROUTES.listing } = Astro.props;
+---
+<Section eyebrow="// 02 destaque" title="Experiências em destaque">
+  <div class="-mt-8 mb-0 flex justify-end">
+    <a href={allHref} class="label-mono text-brand-deep hover:underline">Ver todas →</a>
+  </div>
+  <div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {activities.map((a) => <ActivityCard activity={a} />)}
+  </div>
+</Section>
